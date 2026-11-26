@@ -482,18 +482,30 @@ THEMES.forEach(function (th, i) {
   themesBox.appendChild(b);
 });
 
-/* 내려받은 횟수: GitHub 공개 API(IP당 시간당 60회). 실패하거나 0이면 줄을 숨긴 채 둠 */
-fetch('https://api.github.com/repos/HRYoon0/dalbit-calendar-windows/releases')
-  .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-  .then(function (rs) {
-    var n = 0;
-    rs.forEach(function (r) { r.assets.forEach(function (a) { n += a.download_count; }); });
+/* 내려받은 횟수: GitHub 공개 API(IP당 시간당 60회). 같은 브라우저는 1시간 동안 저장해 둔 값을 쓰고,
+   한도에 걸리거나 실패하면 전에 받은 값을, 그것도 없으면 줄을 숨긴 채 둠 */
+(function () {
+  var KEY = 'dalbit-dl-count', saved = null;
+  try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  function show(n) {
     if (!n) return;
     var el = document.getElementById('dlCount');
     el.querySelector('b').textContent = n.toLocaleString('ko-KR');
     el.hidden = false;
-  })
-  .catch(function () {});
+  }
+  if (saved && Date.now() - saved.t < 3600e3) return show(saved.n);
+  var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 5000);
+  fetch('https://api.github.com/repos/HRYoon0/dalbit-calendar-windows/releases?per_page=100', { signal: ctl.signal })
+    .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+    .then(function (rs) {
+      var n = 0;
+      rs.forEach(function (r) { r.assets.forEach(function (a) { n += a.download_count; }); });
+      try { localStorage.setItem(KEY, JSON.stringify({ n: n, t: Date.now() })); } catch (e) {}
+      show(n);
+    })
+    .catch(function () { if (saved) show(saved.n); })
+    .finally(function () { clearTimeout(timer); });
+})();
 
 render(0);
 var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { render(0); }, 120); });
