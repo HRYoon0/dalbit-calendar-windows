@@ -119,6 +119,14 @@
   .data a { color: var(--moon); }
   .data .en { margin: 0; font-size: 14px; color: #b9b5d8; max-width: 80ch; }
 
+  .faq { margin: 96px 0 0; max-width: 760px; }
+  .faq details { background: #fff; border: 1px solid var(--line); border-radius: 14px; margin-bottom: 10px; }
+  .faq summary { cursor: pointer; padding: 16px 20px; font-size: 16.5px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; font-size: 20px; line-height: 1.2; color: var(--soft); }
+  .faq details[open] summary::after { content: "−"; }
+  .faq details p { margin: 0; padding: 0 20px 18px; font-size: 15px; color: var(--soft); }
+
   .end { margin: 96px 0 0; text-align: center; }
   .end p { margin: 0 0 26px; font-size: 17px; color: var(--soft); }
   .end .dl { box-shadow: 0 12px 30px rgba(42,31,74,.22); background: var(--night); color: var(--moon); }
@@ -158,6 +166,7 @@
         <span><b>Windows용 내려받기</b><small>버전 1.0.0, zip 67MB</small></span>
       </a>
       <p class="fine">회원가입 없이 바로 씁니다. 구글 계정은 일정을 불러올 때만 필요해요.</p>
+      <p class="fine" id="dlCount" hidden></p>
     </div>
 
     <div class="stage">
@@ -251,6 +260,26 @@
       lets the user add or delete events, and keeps memo tabs that sync through the app's hidden Drive application data folder so they appear on any PC.
       Google data is used only for these features and is exchanged only between the user's PC and Google.
       See the <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Service</a>.</p>
+  </section>
+
+  <section class="faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">자주 묻는 질문</h2>
+    <details>
+      <summary>처음 실행할 때 "Windows의 PC 보호" 창이 뜨는데 괜찮나요?</summary>
+      <p>새로 나온 앱이라 Windows가 아직 잘 모르는 프로그램일 때 뜨는 안내입니다. [추가 정보]를 누른 뒤 [실행]을 누르면 열리고, 다음부터는 뜨지 않아요.</p>
+    </details>
+    <details>
+      <summary>구글에 로그인하지 않아도 쓸 수 있나요?</summary>
+      <p>네. 로그인하지 않아도 달력과 공휴일이 보이고, 메모도 이 PC에 저장됩니다. 구글 캘린더 일정을 보거나 다른 PC와 메모를 나눠 쓰려면 그때 연결하면 됩니다.</p>
+    </details>
+    <details>
+      <summary>학교 PC와 집 PC에서 같은 메모를 볼 수 있나요?</summary>
+      <p>두 PC에서 같은 구글 계정으로 연결하면 됩니다. 메모가 내 드라이브의 앱 전용 폴더에 함께 저장돼 어느 PC에서든 이어서 씁니다.</p>
+    </details>
+    <details>
+      <summary>지우려면 어떻게 하나요?</summary>
+      <p>설치하지 않고 압축만 푼 앱이라, 압축을 풀어 둔 폴더를 지우면 됩니다. Windows 시작 시 실행을 켜 두었다면 지우기 전에 설정에서 먼저 꺼 주세요. 구글 권한은 <a href="https://myaccount.google.com/permissions">구글 계정의 서드파티 액세스</a>에서 거둘 수 있습니다.</p>
+    </details>
   </section>
 
   <section class="end">
@@ -449,6 +478,19 @@ THEMES.forEach(function (th, i) {
   });
   themesBox.appendChild(b);
 });
+
+/* 내려받은 횟수: GitHub 공개 API(IP당 시간당 60회). 실패하거나 0이면 줄을 숨긴 채 둠 */
+fetch('https://api.github.com/repos/HRYoon0/dalbit-calendar-windows/releases')
+  .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+  .then(function (rs) {
+    var n = 0;
+    rs.forEach(function (r) { r.assets.forEach(function (a) { n += a.download_count; }); });
+    if (!n) return;
+    var el = document.getElementById('dlCount');
+    el.textContent = '지금까지 ' + n.toLocaleString('ko-KR') + '번 내려받았어요.';
+    el.hidden = false;
+  })
+  .catch(function () {});
 
 render(0);
 var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { render(0); }, 120); });
