@@ -56,6 +56,9 @@
   .dl b { display: block; font-size: 18px; }
   .dl small { display: block; font-size: 12.5px; font-weight: 500; color: #4a4870; }
   .fine { margin: 16px 0 0; font-size: 14px; color: #b9b5d8; }
+  .count { margin: 26px 0 0; font-size: 16px; color: #d9d6ee; }
+  .count b { margin: 0 3px; font-family: var(--serif); font-size: 34px; font-weight: 700; line-height: 1; color: var(--moon);
+             text-shadow: 0 0 22px rgba(255,242,198,.3); font-variant-numeric: tabular-nums; }
 
   /* ---------- 살아 있는 앱 화면 ---------- */
   /* 테마 색은 무대에 걸어 탭(메모 머리표)과 화면이 함께 바뀜 */
@@ -166,7 +169,7 @@
         <span><b>Windows용 내려받기</b><small>버전 1.0.0, zip 67MB</small></span>
       </a>
       <p class="fine">회원가입 없이 바로 씁니다. 구글 계정은 일정을 불러올 때만 필요해요.</p>
-      <p class="fine" id="dlCount" hidden></p>
+      <p class="count" id="dlCount" hidden>지금까지 <b></b>번 내려받았어요</p>
     </div>
 
     <div class="stage">
@@ -487,7 +490,7 @@ fetch('https://api.github.com/repos/HRYoon0/dalbit-calendar-windows/releases')
     rs.forEach(function (r) { r.assets.forEach(function (a) { n += a.download_count; }); });
     if (!n) return;
     var el = document.getElementById('dlCount');
-    el.textContent = '지금까지 ' + n.toLocaleString('ko-KR') + '번 내려받았어요.';
+    el.querySelector('b').textContent = n.toLocaleString('ko-KR');
     el.hidden = false;
   })
   .catch(function () {});
