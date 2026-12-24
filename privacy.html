@@ -24,7 +24,7 @@
 </head>
 <body>
   <h1>개인정보 처리방침</h1>
-  <p>최종 수정일: 2026년 12월 24일 (Windows 앱 1.1.0: 일정 수정, 화면 글꼴, 새 버전 확인 추가)</p>
+  <p>최종 수정일: 2026년 12월 24일 (Windows 앱 1.2.0: 켜자마자 보여 줄 일정을 암호화해 저장)</p>
 
   <h2>요약</h2>
   <p><b>달빛 캘린더 for Windows(이하 "앱")는 개발자의 서버로 어떤 개인정보도 수집·전송하지 않습니다.</b>
@@ -49,7 +49,7 @@
   <h2>저장과 보관</h2>
   <ul>
     <li>로그인 정보(OAuth 토큰)와 앱 설정(테마, 창 위치 등)은 사용자 PC의 <code>%AppData%\DalbitCalendar</code> 폴더에만 저장됩니다. 로그인 정보는 Windows 암호화 기능(DPAPI)으로 잠가 저장합니다.</li>
-    <li>일정 데이터와 프로필 사진은 화면 표시를 위해 실행 중 메모리에만 두며, 앱을 종료하면 사라집니다.</li>
+    <li>지난달부터 두 달 뒤까지의 Google 캘린더 일정은 앱을 켜자마자 보여 주기 위해 같은 폴더에 Windows 암호화 기능(DPAPI)으로 잠가 저장합니다. 앱에서 로그아웃하면 지워집니다. 그 밖의 일정과 프로필 사진은 실행 중 메모리에만 두며, 앱을 종료하면 사라집니다.</li>
     <li>사용자가 "이 PC에만 저장"을 골라 추가한 일정은 사용자 PC의 <code>%AppData%\DalbitCalendar\local.json</code>에만 저장되며, Google이나 다른 곳으로 전송되지 않습니다.</li>
     <li>달력 위 메모 탭에 적은 내용은 사용자 PC의 <code>%AppData%\DalbitCalendar\memos.json</code>에 저장됩니다. Google 계정에 연결한 경우에만 위의 드라이브 앱 전용 폴더에도 저장되며, 그 밖의 곳으로는 전송되지 않습니다.</li>
     <li>한 PC에서 다른 Google 계정으로 로그인하면, 앞 계정의 메모가 새 계정 드라이브에 섞이지 않도록 이 PC의 메모를 같은 폴더에 백업 파일로 옮겨 두고 새 계정의 메모를 불러옵니다.</li>
@@ -104,7 +104,7 @@
   <h2>Use, storage and sharing</h2>
   <ul>
     <li>Data is used only to show it in the app's user interface and to perform actions the user requests. It is not used for advertising, analytics, profiling, or AI training.</li>
-    <li>The OAuth token and settings are stored only in <code>%AppData%\DalbitCalendar</code> on the user's PC, and the token is encrypted with Windows DPAPI. Calendar data is kept in memory while the app runs.</li>
+    <li>The OAuth token and settings are stored only in <code>%AppData%\DalbitCalendar</code> on the user's PC, and the token is encrypted with Windows DPAPI. Google Calendar events from last month through two months ahead are also saved there, encrypted with DPAPI, so they can be shown immediately at startup; they are deleted when the user signs out. Other calendar data is kept in memory only while the app runs.</li>
     <li>Data is exchanged only between the user's PC and Google APIs. It is never sold or transferred to third parties.</li>
     <li>When the user first picks a Google Font for a memo, the app downloads that font file from the official Google Fonts repository on GitHub (raw.githubusercontent.com/google/fonts) and stores it in <code>%AppData%\DalbitCalendar\fonts</code>. No user data is sent in this request.</li>
     <li>When the user picks a web font for the app's interface, the font files are downloaded from jsDelivr (cdn.jsdelivr.net) and stored in the same folder. At startup and once a day, the app checks the GitHub releases page address for a newer version. No user data is sent in these requests.</li>
