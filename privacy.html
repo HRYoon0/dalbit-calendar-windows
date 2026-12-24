@@ -24,7 +24,7 @@
 </head>
 <body>
   <h1>개인정보 처리방침</h1>
-  <p>최종 수정일: 2026년 10월 13일 (아이폰 앱의 구글 캘린더 연결 추가)</p>
+  <p>최종 수정일: 2026년 12월 24일 (Windows 앱 1.1.0: 일정 수정, 화면 글꼴, 새 버전 확인 추가)</p>
 
   <h2>요약</h2>
   <p><b>달빛 캘린더 for Windows(이하 "앱")는 개발자의 서버로 어떤 개인정보도 수집·전송하지 않습니다.</b>
@@ -32,9 +32,9 @@
 
   <h2>접근하는 Google 사용자 데이터</h2>
   <ul>
-    <li><b>Google 캘린더 일정 (https://www.googleapis.com/auth/calendar.events)</b>: 사용자가 Google 캘린더에서 표시하도록 선택한 캘린더의 일정(제목, 시작·종료 시각, 색상, 일정 링크)을 읽고, 사용자가 앱에서 요청한 일정 추가·삭제를 수행합니다.</li>
+    <li><b>Google 캘린더 일정 (https://www.googleapis.com/auth/calendar.events)</b>: 사용자가 Google 캘린더에서 표시하도록 선택했거나 앱 설정에서 켠 캘린더의 일정(제목, 시작·종료 시각, 설명, 색상, 일정 링크)을 읽고, 사용자가 앱에서 요청한 일정 추가·수정·삭제를 수행합니다.</li>
     <li><b>Google 캘린더 목록 (https://www.googleapis.com/auth/calendar.calendarlist.readonly)</b>: 표시할 캘린더 목록과 캘린더 색상, 일정을 추가할 수 있는 캘린더인지를 확인합니다.</li>
-    <li>사용자가 앱에서 일정을 추가하거나 삭제하면 그 요청에 한해 Google 캘린더에 기록합니다.</li>
+    <li>사용자가 앱에서 일정을 추가·수정·삭제하면 그 요청에 한해 Google 캘린더에 기록합니다.</li>
     <li><b>Google 드라이브 앱 데이터 (https://www.googleapis.com/auth/drive.appdata)</b>: 메모 탭의 내용을 사용자 Google 드라이브의 <b>이 앱 전용 숨김 폴더</b>(appDataFolder)에 <code>memos.json</code> 한 파일로 저장해, 다른 PC에서 같은 계정으로 로그인해도 메모를 이어 쓸 수 있게 합니다. 이 권한으로는 사용자의 다른 드라이브 파일을 보거나 바꿀 수 없습니다.</li>
     <li><b>기본 프로필 (https://www.googleapis.com/auth/userinfo.profile)</b>: 이름과 프로필 사진을 읽어 앱 오른쪽 위 계정 버튼에 표시합니다.</li>
     <li>로그인한 계정을 계정 메뉴에 표시하기 위해 기본 캘린더의 식별자(이메일 주소)를 읽습니다.</li>
@@ -48,7 +48,7 @@
 
   <h2>저장과 보관</h2>
   <ul>
-    <li>로그인 정보(OAuth 토큰)와 앱 설정(테마, 창 위치 등)은 사용자 PC의 <code>%AppData%\DalbitCalendar</code> 폴더에만 저장됩니다.</li>
+    <li>로그인 정보(OAuth 토큰)와 앱 설정(테마, 창 위치 등)은 사용자 PC의 <code>%AppData%\DalbitCalendar</code> 폴더에만 저장됩니다. 로그인 정보는 Windows 암호화 기능(DPAPI)으로 잠가 저장합니다.</li>
     <li>일정 데이터와 프로필 사진은 화면 표시를 위해 실행 중 메모리에만 두며, 앱을 종료하면 사라집니다.</li>
     <li>사용자가 "이 PC에만 저장"을 골라 추가한 일정은 사용자 PC의 <code>%AppData%\DalbitCalendar\local.json</code>에만 저장되며, Google이나 다른 곳으로 전송되지 않습니다.</li>
     <li>달력 위 메모 탭에 적은 내용은 사용자 PC의 <code>%AppData%\DalbitCalendar\memos.json</code>에 저장됩니다. Google 계정에 연결한 경우에만 위의 드라이브 앱 전용 폴더에도 저장되며, 그 밖의 곳으로는 전송되지 않습니다.</li>
@@ -59,6 +59,8 @@
   <ul>
     <li>앱은 Google API 외의 곳으로 데이터를 전송하지 않습니다. 개발자 서버, 분석 도구, 광고가 없습니다.</li>
     <li>메모 글꼴로 구글 폰트를 처음 고르면, 그 글꼴 파일을 Google Fonts 공식 저장소(GitHub, raw.githubusercontent.com/google/fonts)에서 내려받아 <code>%AppData%\DalbitCalendar\fonts</code>에 저장합니다. 이때 사용자 데이터는 보내지 않습니다.</li>
+    <li>설정에서 화면 글꼴을 웹폰트로 고르면, 그 글꼴 파일을 jsDelivr(cdn.jsdelivr.net)에서 내려받아 같은 폴더에 저장합니다. 이때 사용자 데이터는 보내지 않습니다.</li>
+    <li>새 버전이 나왔는지 알아보려고 실행할 때와 하루에 한 번 GitHub의 배포 페이지 주소를 확인합니다. 이때 사용자 데이터는 보내지 않습니다.</li>
     <li>Google 사용자 데이터를 제3자에게 판매하거나 제공하지 않습니다.</li>
   </ul>
 
@@ -94,7 +96,7 @@
   <p><b>Dalbit Calendar for Windows</b> ("the app") runs entirely on the user's PC. The developer operates no server and collects no personal data.</p>
   <h2>Google user data the app accesses</h2>
   <ul>
-    <li><b>calendar.events</b>: reads events from the calendars the user chose to show in Google Calendar, to display them in the month view, and creates or deletes an event only when the user explicitly asks in the app.</li>
+    <li><b>calendar.events</b>: reads events from the calendars the user chose to show in Google Calendar (or turned on in the app's settings), including titles, times and descriptions, to display them in the month and 7-day views, and creates, edits or deletes an event only when the user explicitly asks in the app.</li>
     <li><b>calendar.calendarlist.readonly</b>: reads the list of calendars, their colors, and whether the user can add events to them.</li>
     <li><b>drive.appdata</b>: stores the user's memo tabs as a single file (<code>memos.json</code>) in the app's hidden application data folder in the user's Google Drive, so the same memos appear when the user signs in on another PC. The app cannot see or change any other Drive files.</li>
     <li><b>userinfo.profile</b>: reads the user's name and profile picture to show the signed-in account in the app.</li>
@@ -102,9 +104,10 @@
   <h2>Use, storage and sharing</h2>
   <ul>
     <li>Data is used only to show it in the app's user interface and to perform actions the user requests. It is not used for advertising, analytics, profiling, or AI training.</li>
-    <li>The OAuth token and settings are stored only in <code>%AppData%\DalbitCalendar</code> on the user's PC. Calendar data is kept in memory while the app runs.</li>
+    <li>The OAuth token and settings are stored only in <code>%AppData%\DalbitCalendar</code> on the user's PC, and the token is encrypted with Windows DPAPI. Calendar data is kept in memory while the app runs.</li>
     <li>Data is exchanged only between the user's PC and Google APIs. It is never sold or transferred to third parties.</li>
     <li>When the user first picks a Google Font for a memo, the app downloads that font file from the official Google Fonts repository on GitHub (raw.githubusercontent.com/google/fonts) and stores it in <code>%AppData%\DalbitCalendar\fonts</code>. No user data is sent in this request.</li>
+    <li>When the user picks a web font for the app's interface, the font files are downloaded from jsDelivr (cdn.jsdelivr.net) and stored in the same folder. At startup and once a day, the app checks the GitHub releases page address for a newer version. No user data is sent in these requests.</li>
   </ul>
   <h2>iPhone app (Dalbit Calendar - Widget Calendar)</h2>
   <ul>
